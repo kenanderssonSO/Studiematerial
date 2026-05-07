@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studiematerial Historia: 1700- och 1800-talet</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --e-level: #d4edda;
+            --c-level: #fff3cd;
+            --a-level: #f8d7da;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        /* Poängräknare som följer med vid scroll */
+        #score-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 { color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        
+        .level-box { padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .e-box { background: var(--e-level); border-left: 5px solid #28a745; }
+        .c-box { background: var(--c-level); border-left: 5px solid #ffc107; }
+        .a-box { background: var(--a-level); border-left: 5px solid #dc3545; }
+
+        .ordkollen {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .ordkollen dt { font-weight: bold; color: var(--secondary); }
+
+        .question { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border: 1px solid #eee; 
+            border-radius: 8px; 
+            transition: 0.3s;
+        }
+        .options { list-style: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        
+        .feedback { font-weight: bold; margin-top: 10px; display: none; padding: 10px; border-radius: 4px; }
+        .correct { background-color: #d4edda; color: #155724; }
+        .wrong { background-color: #f8d7da; color: #721c24; }
+
+        button {
+            padding: 10px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+
+        #final-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #e8f4fd;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        @media print {
+            #score-counter, button, .feedback { display: none !important; }
+            body { background: white; }
+            .container { box-shadow: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="score-counter">Poäng: <span id="current-score">0</span> / <span id="total-questions">0</span></div>
+
+<div class="container">
+    <h1>Studiematerial: Sveriges Historia (Åk 6)</h1>
+    <p>Träna på historia och samla poäng! Materialet täcker 1700- och 1800-talet.</p>
+
+    <!-- OMRÅDE 1 -->
+    <section>
+        <h2>1. Frihetstiden & Gustavianska tiden</h2>
+        <dl class="ordkollen">
+            <dt>Envälde</dt><dd>Kungen bestämmer allt själv.</dd>
+            <dt>Privilegium</dt><dd>Särskilda fördelar för vissa grupper.</dd>
+            <dt>Upplysningen</dt><dd>Fokus på vetenskap och förnuft.</dd>
+        </dl>
+        <div id="quiz1700" class="quiz-container"></div>
+    </section>
+
+    <hr>
+
+    <!-- OMRÅDE 2 -->
+    <section>
+        <h2>2. 1800-talet: Förändringens tid</h2>
+        <dl class="ordkollen">
+            <dt>Industrialisering</dt><dd>Maskiner tar över arbete från människor.</dd>
+            <dt>Emigrera</dt><dd>Att flytta från sitt land till ett annat.</dd>
+            <dt>Nationalism</dt><dd>Stolthet över det egna landet och kulturen.</dd>
+        </dl>
+        <div id="quiz1800" class="quiz-container"></div>
+    </section>
+
+    <!-- SLUTRESULTAT -->
+    <div id="final-result">
+        <h2>Bra jobbat!</h2>
+        <p id="result-text"></p>
+        <button onclick="location.reload()">Gör om provet</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    // 1700-talet
+    { section: 'quiz1700', q: "Vilka var de fyra stånden i riksdagen?", options: ["Adel, präster, borgare, bönder", "Kung, adel, kyrka, arbetare", "Rika, fattiga, officerare, hantverkare", "Adel, militär, präster, bönder"], a: 0 },
+    { section: 'quiz1700', q: "Vem tog makten genom en statskupp 1772?", options: ["Karl XII", "Gustav III", "Axel von Fersen", "Bellman"], a: 1 },
+    { section: 'quiz1700', q: "Vad innebar det att vara 'jordlös'?", options: ["Man ägde ingen mark", "Man bodde under jorden", "Man var en nybyggare", "Man hade ingen trädgård"], a: 0 },
+    { section: 'quiz1700', q: "Varför mördades Gustav III?", options: ["Adeln var arg för att han tagit deras makt", "Bönderna ville ha högre priser på säd", "Han ville starta krig mot Amerika", "Han förbjöd kaffe"], a: 0 },
+    { section: 'quiz1700', q: "Vad var en 'manufaktur'?", options: ["En tidig fabrik", "En kunglig bal", "Ett slags vapen", "En lagbok"], a: 0 },
+    // 1800-talet
+    { section: 'quiz1800', q: "Vad hände 1809?", options: ["Sverige förlorade Finland", "Sverige tog över Norge", "Stockholm brann ner", "Kungen blev enväldig igen"], a: 0 },
+    { section: 'quiz1800', q: "Vad är 'de tre P:na' som förklarar folkökningen?", options: ["Papper, pennor, pärmar", "Plogen, pengarna, politiken", "Freden, vaccinet (paddan), potatisen", "Freden, vaccinet, potatisen"], a: 3 },
+    { section: 'quiz1800', q: "Vad innebar 'skiftet' i jordbruket?", options: ["Man bytte säd mot guld", "Åkrar slogs ihop för att bli effektivare", "Bönderna flyttade in till städerna", "Man slutade använda hästar"], a: 1 },
+    { section: 'quiz1800', q: "Vilken folkrörelse kämpade mot alkoholmissbruk?", options: ["Fackföreningen", "Nykterhetsrörelsen", "Frikyrkorörelsen", "Kvinnosakskämparna"], a: 1 },
+    { section: 'quiz1800', q: "Vad hände med ståndsriksdagen 1866?", options: ["Den fick mer makt", "Den avskaffades", "Bönderna kastades ut", "Den flyttade till Finland"], a: 1 }
+];
+
+let score = 0;
+let answeredCount = 0;
+
+function initQuiz() {
+    document.getElementById('total-questions').innerText = questions.length;
+    
+    questions.forEach((item, index) => {
+        const container = document.getElementById(item.section);
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.id = `q_container_${index}`;
+        qDiv.innerHTML = `
+            <p><strong>Fråga ${index + 1}:</strong> ${item.q}</p>
+            <ul class="options">
+                ${item.options.map((opt, i) => `
+                    <li><label><input type="radio" name="q${index}" value="${i}"> ${opt}</label></li>
+                `).join('')}
+            </ul>
+            <button id="btn_${index}" onclick="checkAnswer(${index}, ${item.a})">Svara</button>
+            <div id="fb_${index}" class="feedback"></div>
+        `;
+        container.appendChild(qDiv);
+    });
+}
+
+function checkAnswer(qIndex, correctIdx) {
+    const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+    const fb = document.getElementById(`fb_${qIndex}`);
+    const btn = document.getElementById(`btn_${qIndex}`);
+    
+    if (!selected) {
+        alert("Välj ett svar först!");
+        return;
+    }
+
+    fb.style.display = 'block';
+    answeredCount++;
+    
+    // Inaktivera frågan efter svar
+    const inputs = document.getElementsByName(`q${qIndex}`);
+    inputs.forEach(i => i.disabled = true);
+    btn.disabled = true;
+
+    if (parseInt(selected.value) === correctIdx) {
+        score++;
+        fb.innerHTML = "✅ Sant! Helt rätt.";
+        fb.className = "feedback correct";
+    } else {
+        fb.innerHTML = `❌ Falskt. Rätt svar var: ${questions[qIndex].options[correctIdx]}`;
+        fb.className = "feedback wrong";
+    }
+
+    document.getElementById('current-score').innerText = score;
+
+    if (answeredCount === questions.length) {
+        showFinalResult();
+    }
+}
+
+function showFinalResult() {
+    const finalDiv = document.getElementById('final-result');
+    const resultText = document.getElementById('result-text');
+    const percent = Math.round((score / questions.length) * 100);
+    
+    finalDiv.style.display = 'block';
+    let message = "";
+    if(percent === 100) message = "Otroligt! Du är en mästare på historia! 🏆";
+    else if(percent >= 70) message = "Bra jobbat! Du har koll på de stora linjerna. 🌟";
+    else message = "Du har börjat lära dig massor! Läs på lite till och försök igen. 💪";
+
+    resultText.innerHTML = `Du fick <strong>${score} rätt</strong> av ${questions.length} möjliga (${percent}%).<br>${message}`;
+    finalDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+window.onload = initQuiz;
+</script>
+
+</body>
+</html>
